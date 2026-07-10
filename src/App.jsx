@@ -7,16 +7,23 @@ import AddPet from './assets/components/AddPet'
 import SearchPet from './assets/components/SearchPet'
 import DeletePet from './assets/components/DeletePet'
 import ViewAllPets from './assets/components/ViewAllPets'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <AddPet/>
-      <SearchPet/>
-      <DeletePet/>
-      <ViewAllPets/>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<AddPet/>}/>
+        <Route path='/de' element={<DeletePet/>}/>
+        <Route path='/se' element={<SearchPet/>}/>
+        <Route path='/vi' element={<ViewAllPets/>}/>
+      </Routes>
+      
+      
+      </BrowserRouter>
     </>
   )
 }
